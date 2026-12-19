@@ -12,4 +12,4 @@ A static site with no build step and no server.
 
 The page carries `<meta name="robots" content="noindex">` so search engines skip it until it should be found.
 
-© 2026 Azmi Zeibak. All rights reserved.
+© 2027 Azmi Zeibak. All rights reserved.

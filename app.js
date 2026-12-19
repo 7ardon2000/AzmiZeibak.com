@@ -62,7 +62,7 @@
     $('#request').textContent = u.request;
     $('#cover').src = `img/cover_${l}.jpg`;
     $('#cover').alt = `${u.title}, ${u.author}`;
-    $('#rights').innerHTML = shown().map(k => `<p lang="${k}" dir="${DIR[k]}">© 2026 ${UI[k].author}. ${UI[k].rights}</p>`).join('');
+    $('#rights').innerHTML = shown().map(k => `<p lang="${k}" dir="${DIR[k]}">© 2027 ${UI[k].author}. ${UI[k].rights}</p>`).join('');
     $('#req-title').textContent = u.formTitle;
     $('#req-lead').textContent = u.lead;
     $('#l-name').textContent = u.name;
