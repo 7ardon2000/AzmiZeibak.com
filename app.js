@@ -1,0 +1,190 @@
+/* Scattered Ideas: one random quote at a time, and a form to request the book.
+   Quotes are in data/quotes.js. Requests go through Web3Forms, which emails them to the author. */
+(function () {
+  'use strict';
+  const QUOTES = window.QUOTES;
+  const WEB3FORMS_KEY = 'ef3ba422-cc1d-4530-a9d8-f5b8af5e0cb0';   // public by design; tied to the author's inbox
+  const LANGS = ['ar', 'he', 'en'];
+  const DIR = { ar: 'rtl', he: 'rtl', en: 'ltr' };
+  const EDITIONS = ['Trilingual', 'Arabic', 'Hebrew', 'English'];
+
+  const UI = {
+    en: {
+      title: 'Scattered Ideas', author: 'Azmi Zeibak', another: 'Another one', request: 'Request the book',
+      formTitle: 'Request the book', lead: 'Leave your details and Azmi will send you the book by email.',
+      name: 'Name', email: 'Email', edition: 'Edition', message: 'Message (optional)', send: 'Send request', sending: 'Sending…',
+      editions: ['Trilingual (Arabic, Hebrew, English)', 'Arabic', 'Hebrew', 'English'],
+      fine: 'Your details are used only to send you the book.',
+      missing: 'Please fill in your name and a valid email address.', failed: 'The request could not be sent. Please try again in a moment.',
+      doneTitle: 'Thank you', done: 'Your request was sent. Azmi will email you the book.', rights: 'All rights reserved.'
+    },
+    ar: {
+      title: 'أفكار متناثرة', author: 'عزمي زيبق', another: 'فكرة أخرى', request: 'اطلب الكتاب',
+      formTitle: 'اطلب الكتاب', lead: 'اترك تفاصيلك وسيرسل لك عزمي الكتاب بالبريد الإلكتروني.',
+      name: 'الاسم', email: 'البريد الإلكتروني', edition: 'النسخة', message: 'رسالة (اختياري)', send: 'أرسل الطلب', sending: 'جارٍ الإرسال…',
+      editions: ['ثلاثية اللغة (عربي، عبري، إنجليزي)', 'عربي', 'عبري', 'إنجليزي'],
+      fine: 'تُستخدم تفاصيلك فقط لإرسال الكتاب إليك.',
+      missing: 'يرجى كتابة اسمك وبريد إلكتروني صحيح.', failed: 'تعذّر إرسال الطلب. يرجى المحاولة بعد قليل.',
+      doneTitle: 'شكرًا لك', done: 'وصل طلبك، وسيرسل لك عزمي الكتاب بالبريد الإلكتروني.', rights: 'جميع الحقوق محفوظة.'
+    },
+    he: {
+      title: 'רעיונות מפוזרים', author: 'עזמי ז׳ייבק', another: 'עוד אחד', request: 'לבקשת הספר',
+      formTitle: 'לבקשת הספר', lead: 'השאירו פרטים ועזמי ישלח לכם את הספר במייל.',
+      name: 'שם', email: 'אימייל', edition: 'מהדורה', message: 'הודעה (לא חובה)', send: 'שליחת הבקשה', sending: 'שולח…',
+      editions: ['תלת־לשונית (ערבית, עברית, אנגלית)', 'ערבית', 'עברית', 'אנגלית'],
+      fine: 'הפרטים משמשים רק לשליחת הספר אליכם.',
+      missing: 'נא למלא שם וכתובת אימייל תקינה.', failed: 'לא ניתן היה לשלוח את הבקשה. נסו שוב בעוד רגע.',
+      doneTitle: 'תודה', done: 'הבקשה נשלחה. עזמי ישלח לכם את הספר במייל.', rights: 'כל הזכויות שמורות.'
+    }
+  };
+
+  // ------------------------------------------------------------------ language
+  let lang = localStorage.getItem('si-lang');
+  if (!['all', 'ar', 'he', 'en'].includes(lang)) {
+    const nav = (navigator.language || 'en').slice(0, 2);
+    lang = nav === 'ar' ? 'ar' : nav === 'he' || nav === 'iw' ? 'he' : 'all';
+  }
+  const shown = () => (lang === 'all' ? LANGS : [lang]);
+  const ui = () => UI[lang === 'all' ? 'en' : lang];
+  const $ = s => document.querySelector(s);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function setLang(l) {
+    lang = l;
+    localStorage.setItem('si-lang', l);
+    const u = ui();
+    const doc = document.documentElement;
+    doc.lang = l === 'all' ? 'en' : l;
+    doc.dir = l === 'all' ? 'ltr' : DIR[l];
+    $('#brand').textContent = u.title;
+    $('#byline').textContent = u.author;
+    $('#another').textContent = u.another;
+    $('#request').textContent = u.request;
+    $('#cover').src = `img/cover_${l}.jpg`;
+    $('#cover').alt = `${u.title}, ${u.author}`;
+    $('#rights').innerHTML = shown().map(k => `<p lang="${k}" dir="${DIR[k]}">© 2026 ${UI[k].author}. ${UI[k].rights}</p>`).join('');
+    $('#req-title').textContent = u.formTitle;
+    $('#req-lead').textContent = u.lead;
+    $('#l-name').textContent = u.name;
+    $('#l-email').textContent = u.email;
+    $('#l-edition').textContent = u.edition;
+    $('#l-message').textContent = u.message;
+    $('#req-send').textContent = u.send;
+    $('#req-fine').textContent = u.fine;
+    $('#done-title').textContent = u.doneTitle;
+    $('#done-text').textContent = u.done;
+    const sel = $('#edition');
+    const keep = sel.value || { all: 'Trilingual', ar: 'Arabic', he: 'Hebrew', en: 'English' }[l];
+    sel.innerHTML = EDITIONS.map((v, i) => `<option value="${v}">${esc(u.editions[i])}</option>`).join('');
+    sel.value = keep;
+    document.title = `${u.title} · ${u.author}`;
+    document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    if (current) render(current);
+  }
+  $('#langs').addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-lang]');
+    if (b && b.dataset.lang !== lang) setLang(b.dataset.lang);
+  });
+
+  // ------------------------------------------------------------------ quotes
+  let current = null, bag = [];
+  function pick() {
+    if (!bag.length) {
+      bag = QUOTES.slice();
+      for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+      if (current && bag[bag.length - 1] === current) bag.unshift(bag.pop());
+    }
+    return bag.pop();
+  }
+  function render(q) {
+    const langs = shown();
+    const size = Math.max(...langs.map(l => q[l].join(' ').length));
+    const fig = $('#quote');
+    fig.className = 'quote' + (langs.length > 1 ? ' multi' : '') + (q.h ? ' head' : '') + (size > 180 ? ' long' : '');
+    fig.innerHTML = `<a class="num" href="#${q.n}">${q.n}</a>` + langs.map(l =>
+      `<blockquote class="tx" lang="${l}" dir="${DIR[l]}" style="margin:0">${q[l].map(p => `<p>${esc(p)}</p>`).join('')}</blockquote>`).join('');
+  }
+  function show(q, animate) {
+    current = q;
+    history.replaceState(null, '', '#' + q.n);
+    const fig = $('#quote');
+    if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { render(q); return; }
+    fig.classList.add('out');
+    setTimeout(() => { render(q); fig.classList.remove('out'); }, 220);
+  }
+  $('#another').addEventListener('click', () => show(pick(), true));
+  document.addEventListener('keydown', ev => {
+    if (ev.target.closest('input, textarea, select, dialog') || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (ev.key === 'r' || ev.key === 'R' || ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') show(pick(), true);
+  });
+
+  // ------------------------------------------------------------------ request form
+  const dlg = $('#req'), form = $('#req-form'), err = $('#req-err'), send = $('#req-send');
+  $('#request').addEventListener('click', () => {
+    form.hidden = false;
+    $('#req-done').hidden = true;
+    err.hidden = true;
+    dlg.showModal();
+    form.elements.name.focus();
+  });
+  $('#req-close').addEventListener('click', () => dlg.close());
+  $('#done-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
+  form.addEventListener('input', ev => {
+    if (ev.target.getAttribute('aria-invalid') === 'true') ev.target.removeAttribute('aria-invalid');
+    if (!form.querySelector('[aria-invalid=true]')) err.hidden = true;
+  });
+
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const u = ui();
+    const f = form.elements;
+    const name = f.name.value.trim(), email = f.email.value.trim();
+    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    f.name.setAttribute('aria-invalid', !name);
+    f.email.setAttribute('aria-invalid', !okEmail);
+    if (!name || !okEmail) { err.textContent = u.missing; err.hidden = false; return; }
+    if (f.botcheck.checked) return;
+    err.hidden = true;
+    send.disabled = true;
+    send.textContent = u.sending;
+    const payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: `Book request: ${name} (${f.edition.value})`,
+      from_name: 'Scattered Ideas website',
+      replyto: email,
+      name,
+      email,
+      edition: f.edition.value,
+      message: f.message.value.trim() || '-',
+      'site language': { all: 'All', ar: 'Arabic', he: 'Hebrew', en: 'English' }[lang],
+      botcheck: ''
+    };
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload)
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.success) throw new Error(data.message || r.status);
+      form.reset();
+      form.hidden = true;
+      $('#req-done').hidden = false;
+    } catch (e) {
+      console.error('request failed', e);
+      err.textContent = u.failed;
+      err.hidden = false;
+    } finally {
+      send.disabled = false;
+      send.textContent = u.send;
+    }
+  });
+
+  // ------------------------------------------------------------------ start
+  setLang(lang);
+  const fromLink = QUOTES.find(q => '#' + q.n === location.hash);
+  show(fromLink || pick(), false);
+  window.addEventListener('hashchange', () => {
+    const q = QUOTES.find(x => '#' + x.n === location.hash);
+    if (q && q !== current) show(q, true);
+  });
+})();

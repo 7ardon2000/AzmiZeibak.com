@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scattered Ideas · Azmi Zeibak</title>
+<meta name="description" content="Scattered Ideas. Take it Or Leave it. by Azmi Zeibak, in Arabic, Hebrew and English. أفكار متناثرة، عزمي زيبق. רעיונות מפוזרים, עזמי ז׳ייבק.">
+<!-- Remove the next line when the site should be found on Google -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Scattered Ideas · Azmi Zeibak">
+<meta property="og:description" content="أفكار متناثرة · רעיונות מפוזרים · Scattered Ideas">
+<meta property="og:image" content="https://7ardon2000.github.io/AzmiZeibak.com/img/preview.jpg">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand"><span id="brand">Scattered Ideas</span><span class="by" id="byline">Azmi Zeibak</span></div>
+    <nav class="langs" id="langs" aria-label="Language">
+      <button type="button" data-lang="all">All</button>
+      <button type="button" data-lang="ar" lang="ar">العربية</button>
+      <button type="button" data-lang="he" lang="he">עברית</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+    </nav>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="hero">
+    <img class="cover" id="cover" src="img/cover_all.jpg" alt="Scattered Ideas, cover" width="720" height="1021">
+    <div class="side">
+      <figure class="quote" id="quote" aria-live="polite"></figure>
+      <button type="button" class="btn ghost" id="another">Another one</button>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <button type="button" class="btn" id="request">Request the book</button>
+  <div id="rights"></div>
+</footer>
+
+<dialog id="req" class="sheet" aria-labelledby="req-title">
+  <form id="req-form" class="sheet-in" novalidate>
+    <div class="sheet-head"><h2 id="req-title"></h2><button type="button" class="x" id="req-close" aria-label="Close">×</button></div>
+    <p class="lead" id="req-lead"></p>
+    <label><span id="l-name"></span><input name="name" required maxlength="120" autocomplete="name"></label>
+    <label><span id="l-email"></span><input name="email" type="email" required maxlength="200" autocomplete="email" dir="ltr"></label>
+    <label><span id="l-edition"></span><select name="edition" id="edition" required></select></label>
+    <label><span id="l-message"></span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+    <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="req-err" hidden></p>
+    <div class="sheet-actions"><button type="submit" class="btn" id="req-send"></button></div>
+    <p class="fine" id="req-fine"></p>
+  </form>
+  <div class="sheet-in done" id="req-done" hidden>
+    <div class="sheet-head"><h2 id="done-title"></h2><button type="button" class="x" id="done-close" aria-label="Close">×</button></div>
+    <p class="lead" id="done-text"></p>
+  </div>
+</dialog>
+
+<script src="data/quotes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
