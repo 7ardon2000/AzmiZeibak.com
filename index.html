@@ -29,14 +29,32 @@
   </div>
 </header>
 
-<main class="stage">
+<main>
+<section class="stage">
   <div class="hero">
-    <img class="cover" id="cover" src="img/cover_all.jpg" alt="Scattered Ideas, cover" width="720" height="1021">
+    <div class="bookwrap">
+      <button type="button" class="book" id="book" aria-pressed="false">
+        <span class="face front"><img id="cover" src="img/cover_all.jpg" alt="Scattered Ideas, cover" width="720" height="1021"></span>
+        <span class="face back"><img id="back" src="img/back_all.jpg" alt="" width="720" height="1021"></span>
+      </button>
+      <button type="button" class="turn" id="turn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span id="turn-label">Turn over</span></button>
+    </div>
     <div class="side">
       <figure class="quote" id="quote" aria-live="polite"></figure>
       <button type="button" class="btn ghost" id="another">Another one</button>
     </div>
   </div>
+</section>
+
+<section class="about" aria-labelledby="about-title">
+  <h2 id="about-title">About the book</h2>
+  <div class="about-body" id="about-body"></div>
+</section>
+
+<section class="gallery" id="gallery" aria-labelledby="gallery-title">
+  <h2 id="gallery-title">From the book</h2>
+  <div class="thumbs" id="thumbs"></div>
+</section>
 </main>
 
 <footer class="foot">
@@ -63,7 +81,16 @@
   </div>
 </dialog>
 
+<dialog id="lb" class="lightbox" aria-label="Photos">
+  <figure class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></figure>
+  <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="lb-count" id="lb-count" dir="ltr"></div>
+</dialog>
+
 <script src="data/quotes.js"></script>
+<script src="data/about.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

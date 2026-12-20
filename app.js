@@ -1,5 +1,7 @@
-/* Scattered Ideas: one random quote at a time, and a form to request the book.
-   Quotes are in data/quotes.js. Requests go through Web3Forms, which emails them to the author. */
+/* Scattered Ideas: one random quote at a time beside the cover (which turns over), the back-cover text,
+   a photo gallery, and a form to request the book.
+   Quotes are in data/quotes.js, back-cover texts and photos in data/about.js.
+   Requests go through Web3Forms, which emails them to the author. */
 (function () {
   'use strict';
   const QUOTES = window.QUOTES;
@@ -16,7 +18,9 @@
       editions: ['Trilingual (Arabic, Hebrew, English)', 'Arabic', 'Hebrew', 'English'],
       fine: 'Your details are used only to send you the book.',
       missing: 'Please fill in your name and a valid email address.', failed: 'The request could not be sent. Please try again in a moment.',
-      doneTitle: 'Thank you', done: 'Your request was sent. Azmi will email you the book.', rights: 'All rights reserved.'
+      doneTitle: 'Thank you', done: 'Your request was sent. Azmi will email you the book.', rights: 'All rights reserved.',
+      turn: 'Turn the book over', turnBack: 'Back to the front', about: 'About the book', gallery: 'From the book',
+      photo: 'Photo from the book', prev: 'Previous', next: 'Next', close: 'Close'
     },
     ar: {
       title: 'أفكار متناثرة', author: 'عزمي زيبق', another: 'فكرة أخرى', request: 'اطلب الكتاب',
@@ -25,7 +29,9 @@
       editions: ['ثلاثية اللغة (عربي، عبري، إنجليزي)', 'عربي', 'عبري', 'إنجليزي'],
       fine: 'تُستخدم تفاصيلك فقط لإرسال الكتاب إليك.',
       missing: 'يرجى كتابة اسمك وبريد إلكتروني صحيح.', failed: 'تعذّر إرسال الطلب. يرجى المحاولة بعد قليل.',
-      doneTitle: 'شكرًا لك', done: 'وصل طلبك، وسيرسل لك عزمي الكتاب بالبريد الإلكتروني.', rights: 'جميع الحقوق محفوظة.'
+      doneTitle: 'شكرًا لك', done: 'وصل طلبك، وسيرسل لك عزمي الكتاب بالبريد الإلكتروني.', rights: 'جميع الحقوق محفوظة.',
+      turn: 'اقلب الكتاب', turnBack: 'إلى الغلاف الأمامي', about: 'عن الكتاب', gallery: 'من الكتاب',
+      photo: 'صورة من الكتاب', prev: 'السابقة', next: 'التالية', close: 'إغلاق'
     },
     he: {
       title: 'רעיונות מפוזרים', author: 'עזמי ז׳ייבק', another: 'עוד אחד', request: 'לבקשת הספר',
@@ -34,7 +40,9 @@
       editions: ['תלת־לשונית (ערבית, עברית, אנגלית)', 'ערבית', 'עברית', 'אנגלית'],
       fine: 'הפרטים משמשים רק לשליחת הספר אליכם.',
       missing: 'נא למלא שם וכתובת אימייל תקינה.', failed: 'לא ניתן היה לשלוח את הבקשה. נסו שוב בעוד רגע.',
-      doneTitle: 'תודה', done: 'הבקשה נשלחה. עזמי ישלח לכם את הספר במייל.', rights: 'כל הזכויות שמורות.'
+      doneTitle: 'תודה', done: 'הבקשה נשלחה. עזמי ישלח לכם את הספר במייל.', rights: 'כל הזכויות שמורות.',
+      turn: 'הפכו את הספר', turnBack: 'חזרה לכריכה', about: 'על הספר', gallery: 'מתוך הספר',
+      photo: 'תמונה מתוך הספר', prev: 'הקודמת', next: 'הבאה', close: 'סגירה'
     }
   };
 
@@ -62,6 +70,15 @@
     $('#request').textContent = u.request;
     $('#cover').src = `img/cover_${l}.jpg`;
     $('#cover').alt = `${u.title}, ${u.author}`;
+    $('#back').src = `img/back_${l}.jpg`;
+    $('#about-title').textContent = u.about;
+    $('#gallery-title').textContent = u.gallery;
+    $('#lb-prev').setAttribute('aria-label', u.prev);
+    $('#lb-next').setAttribute('aria-label', u.next);
+    $('#lb-close').setAttribute('aria-label', u.close);
+    document.querySelectorAll('#thumbs img').forEach((im, i) => { im.alt = `${u.photo} ${i + 1}/${PHOTOS.length}`; });
+    flip(book.classList.contains('flipped'));
+    renderAbout();
     $('#rights').innerHTML = shown().map(k => `<p lang="${k}" dir="${DIR[k]}">© 2027 ${UI[k].author}. ${UI[k].rights}</p>`).join('');
     $('#req-title').textContent = u.formTitle;
     $('#req-lead').textContent = u.lead;
@@ -116,6 +133,70 @@
   document.addEventListener('keydown', ev => {
     if (ev.target.closest('input, textarea, select, dialog') || ev.ctrlKey || ev.metaKey || ev.altKey) return;
     if (ev.key === 'r' || ev.key === 'R' || ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') show(pick(), true);
+  });
+
+  // ------------------------------------------------------------------ cover: turn the book over
+  const book = $('#book');
+  function flip(on) {
+    const f = on === undefined ? !book.classList.contains('flipped') : on;
+    book.classList.toggle('flipped', f);
+    book.setAttribute('aria-pressed', f);
+    book.setAttribute('aria-label', f ? ui().turnBack : ui().turn);
+    $('#turn-label').textContent = f ? ui().turnBack : ui().turn;
+  }
+  book.addEventListener('click', () => flip());
+  $('#turn').addEventListener('click', () => flip());
+
+  // ------------------------------------------------------------------ about the book (back-cover text)
+  function renderAbout() {
+    const A = window.ABOUT;
+    if (!A) return;
+    const langs = shown();
+    const blurb = lang === 'all' ? A.blurb3 : A.blurb1;
+    const body = $('#about-body');
+    body.className = 'about-body' + (langs.length > 1 ? ' multi' : '');
+    body.innerHTML = langs.map(l => `<div class="col" lang="${l}" dir="${DIR[l]}">` +
+      `<p class="bq">${esc(A.quote[l])}</p><p>${esc(blurb[l])}</p></div>`).join('');
+  }
+
+  // ------------------------------------------------------------------ photo gallery
+  const PHOTOS = window.PHOTOS || [];
+  const lb = $('#lb'), lbImg = $('#lb-img');
+  let li = 0, x0 = null, swiped = false;
+  if (!PHOTOS.length) $('#gallery').hidden = true;
+  $('#thumbs').innerHTML = PHOTOS.map((p, i) =>
+    `<button type="button" class="thumb" data-i="${i}"><img src="${p.thumb}" alt="" loading="lazy"></button>`).join('');
+  function lbShow(i) {
+    li = (i + PHOTOS.length) % PHOTOS.length;
+    lbImg.src = PHOTOS[li].src;
+    lbImg.alt = `${ui().photo} ${li + 1}/${PHOTOS.length}`;
+    $('#lb-count').textContent = `${li + 1} / ${PHOTOS.length}`;
+    [li + 1, li - 1].forEach(k => { new Image().src = PHOTOS[(k + PHOTOS.length) % PHOTOS.length].src; });
+  }
+  const rtl = () => document.documentElement.dir === 'rtl';
+  $('#thumbs').addEventListener('click', ev => {
+    const b = ev.target.closest('.thumb');
+    if (!b) return;
+    lbShow(+b.dataset.i);
+    lb.showModal();
+  });
+  $('#lb-prev').addEventListener('click', () => lbShow(li - 1));
+  $('#lb-next').addEventListener('click', () => lbShow(li + 1));
+  $('#lb-close').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', ev => {
+    if (swiped) { swiped = false; return; }
+    if (ev.target === lb || ev.target.id === 'lb-stage') lb.close();
+  });
+  lb.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); lbShow(li + (rtl() ? -1 : 1)); }
+    else if (ev.key === 'ArrowLeft') { ev.preventDefault(); lbShow(li + (rtl() ? 1 : -1)); }
+  });
+  lb.addEventListener('pointerdown', ev => { x0 = ev.clientX; });
+  lb.addEventListener('pointerup', ev => {
+    if (x0 === null) return;
+    const dx = ev.clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 50) { swiped = true; lbShow(li + ((dx < 0) !== rtl() ? 1 : -1)); }
   });
 
   // ------------------------------------------------------------------ request form
