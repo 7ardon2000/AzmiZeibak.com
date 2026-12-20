@@ -155,6 +155,35 @@ html[lang=he] .about h2, html[lang=he] .gallery h2 { font: 700 21px var(--he); }
 .about-body .col[dir=rtl] { text-align: right; }
 .about-body .col[dir=ltr] { text-align: left; }
 
+/* review by ChatGPT */
+.review { max-width: 1040px; margin: 0 auto; padding: 56px 28px; border-top: 1px solid var(--line); }
+.review h2 { margin: 0; text-align: center; font: italic 400 22px var(--en); color: var(--soft); }
+html[lang=ar] .review h2 { font: 700 22px var(--ar); }
+html[lang=he] .review h2 { font: 700 21px var(--he); }
+.review-sub { margin: 6px 0 26px; text-align: center; font-size: 14px; color: var(--faint); }
+.review-card { position: relative; max-width: 760px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 14px; padding: 34px 38px 26px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.review-card::before { content: '\201C'; position: absolute; top: -6px; inset-inline-start: 22px; font: 72px/1 var(--en); color: var(--line); }
+.review-body { width: 100%; }
+.review-body.multi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; direction: rtl; }
+.review-card:has(.multi) { max-width: none; }
+.review-body .col p, .review-body .col li { margin: 0 0 12px; }
+.review-body .col h3 { margin: 18px 0 10px; font-size: 1em; font-weight: 700; color: var(--ink); }
+.review-body .col ul { margin: 0; padding: 0; list-style: none; }
+.review-body .col li b { font-weight: 700; }
+.review-body .col[lang=en] li b { font-weight: 600; }
+.review-body .col .closing { margin-top: 16px; font-style: italic; }
+.review-body .col[lang=ar] .closing, .review-body .col[lang=he] .closing { font-style: normal; font-weight: 700; }
+.review-body .more { display: none; }
+.review-body.open .more { display: block; }
+.review-body .col[lang=ar] { font: 18.5px/1.85 var(--ar); text-align: right; }
+.review-body .col[lang=he] { font: 17px/1.6 var(--he); text-align: right; }
+.review-body .col[lang=en] { font: 18.5px/1.5 var(--en); text-align: left; }
+.review-body.multi .col[lang=ar] { font-size: 17px; }
+.review-body.multi .col[lang=he] { font-size: 15.5px; }
+.review-body.multi .col[lang=en] { font-size: 16.5px; }
+.review-toggle { height: 38px; font-size: 15px; }
+
 .thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .thumb { width: 168px; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 6px; overflow: hidden; cursor: zoom-in;
   background: var(--tint); box-shadow: 0 4px 14px rgba(0, 0, 0, .1); transition: transform .2s ease, box-shadow .2s ease; }
@@ -194,7 +223,10 @@ html[dir=rtl] .lb-next svg { transform: none; }
   .langs { align-self: center; }
   .langs button { padding: 0 9px; height: 34px; font-size: 13px; }
   .side { gap: 24px; }
-  .about, .gallery { padding: 40px 18px; }
+  .about, .gallery, .review { padding: 40px 18px; }
+  .review-card { padding: 28px 20px 22px; }
+  .review-body.multi { grid-template-columns: 1fr; gap: 24px; direction: inherit; }
+  .review-body.multi .col + .col { padding-top: 22px; border-top: 1px solid var(--line); }
   .about-body.multi { grid-template-columns: 1fr; gap: 28px; direction: inherit; }
   .about-body.multi .col + .col { padding-top: 24px; border-top: 1px solid var(--line); }
   .thumb { width: calc(50% - 7px); max-width: 200px; }

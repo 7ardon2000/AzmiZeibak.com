@@ -20,7 +20,9 @@
       missing: 'Please fill in your name and a valid email address.', failed: 'The request could not be sent. Please try again in a moment.',
       doneTitle: 'Thank you', done: 'Your request was sent. Azmi will email you the book.', rights: 'All rights reserved.',
       turn: 'Turn the book over', turnBack: 'Back to the front', about: 'About the book', gallery: 'From the book',
-      photo: 'Photo from the book', prev: 'Previous', next: 'Next', close: 'Close'
+      photo: 'Photo from the book', prev: 'Previous', next: 'Next', close: 'Close',
+      review: 'According to ChatGPT', reviewSub: 'A reading of the book by artificial intelligence',
+      more: 'Read the whole review', less: 'Show less'
     },
     ar: {
       title: 'أفكار متناثرة', author: 'عزمي زيبق', another: 'فكرة أخرى', request: 'اطلب الكتاب',
@@ -31,7 +33,9 @@
       missing: 'يرجى كتابة اسمك وبريد إلكتروني صحيح.', failed: 'تعذّر إرسال الطلب. يرجى المحاولة بعد قليل.',
       doneTitle: 'شكرًا لك', done: 'وصل طلبك، وسيرسل لك عزمي الكتاب بالبريد الإلكتروني.', rights: 'جميع الحقوق محفوظة.',
       turn: 'اقلب الكتاب', turnBack: 'إلى الغلاف الأمامي', about: 'عن الكتاب', gallery: 'من الكتاب',
-      photo: 'صورة من الكتاب', prev: 'السابقة', next: 'التالية', close: 'إغلاق'
+      photo: 'صورة من الكتاب', prev: 'السابقة', next: 'التالية', close: 'إغلاق',
+      review: 'بحسب ChatGPT', reviewSub: 'قراءة في الكتاب بقلم الذكاء الاصطناعي',
+      more: 'اقرأ المراجعة كاملة', less: 'عرض أقل'
     },
     he: {
       title: 'רעיונות מפוזרים', author: 'עזמי ז׳ייבק', another: 'עוד אחד', request: 'לבקשת הספר',
@@ -42,7 +46,9 @@
       missing: 'נא למלא שם וכתובת אימייל תקינה.', failed: 'לא ניתן היה לשלוח את הבקשה. נסו שוב בעוד רגע.',
       doneTitle: 'תודה', done: 'הבקשה נשלחה. עזמי ישלח לכם את הספר במייל.', rights: 'כל הזכויות שמורות.',
       turn: 'הפכו את הספר', turnBack: 'חזרה לכריכה', about: 'על הספר', gallery: 'מתוך הספר',
-      photo: 'תמונה מתוך הספר', prev: 'הקודמת', next: 'הבאה', close: 'סגירה'
+      photo: 'תמונה מתוך הספר', prev: 'הקודמת', next: 'הבאה', close: 'סגירה',
+      review: 'לפי ChatGPT', reviewSub: 'קריאה בספר מאת בינה מלאכותית',
+      more: 'לקריאת הסקירה המלאה', less: 'הצג פחות'
     }
   };
 
@@ -79,6 +85,7 @@
     document.querySelectorAll('#thumbs img').forEach((im, i) => { im.alt = `${u.photo} ${i + 1}/${PHOTOS.length}`; });
     flip(book.classList.contains('flipped'));
     renderAbout();
+    renderReview();
     $('#rights').innerHTML = shown().map(k => `<p lang="${k}" dir="${DIR[k]}">© 2027 ${UI[k].author}. ${UI[k].rights}</p>`).join('');
     $('#req-title').textContent = u.formTitle;
     $('#req-lead').textContent = u.lead;
@@ -158,6 +165,32 @@
     body.innerHTML = langs.map(l => `<div class="col" lang="${l}" dir="${DIR[l]}">` +
       `<p class="bq">${esc(A.quote[l])}</p><p>${esc(blurb[l])}</p></div>`).join('');
   }
+
+  // ------------------------------------------------------------------ review by ChatGPT
+  let reviewOpen = false;
+  function renderReview() {
+    const R = window.REVIEW;
+    if (!R) { $('#review').hidden = true; return; }
+    const u = ui(), langs = shown();
+    $('#review-title').textContent = u.review;
+    $('#review-sub').textContent = u.reviewSub;
+    const body = $('#review-body');
+    body.className = 'review-body' + (langs.length > 1 ? ' multi' : '') + (reviewOpen ? ' open' : '');
+    body.innerHTML = langs.map(l => {
+      const r = R[l];
+      return `<div class="col" lang="${l}" dir="${DIR[l]}"><p class="intro">${esc(r.intro)}</p><div class="more">` +
+        `<h3>${esc(r.themesTitle)}</h3><ul>${r.themes.map(([a, b]) => `<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('')}</ul>` +
+        `<p class="closing">${esc(r.closing)}</p></div></div>`;
+    }).join('');
+    const t = $('#review-toggle');
+    t.textContent = reviewOpen ? u.less : u.more;
+    t.setAttribute('aria-expanded', reviewOpen);
+  }
+  $('#review-toggle').addEventListener('click', () => {
+    reviewOpen = !reviewOpen;
+    renderReview();
+    if (!reviewOpen) $('#review').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
 
   // ------------------------------------------------------------------ photo gallery
   const PHOTOS = window.PHOTOS || [];
