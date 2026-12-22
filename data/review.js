@@ -2,7 +2,7 @@
    English). Hand-written: build_site.py does not touch this file. */
 window.REVIEW = {
   he: {
-    intro: 'הספר הוא אוסף של 336 קטעים קצרים, פתגמים, הרהורים ומשפטי ברכה, שנכתבו בערבית ותורגמו או נכתבו בעברית ובאנגלית. הקול שלו הוא של אדם בשנות השישים שלו, נהג מונית ביפו ומהנדס לשעבר שהעסקים שלו קרסו. הוא קשור למשפחה מנצרת, סרקסטי ומשתעשע, וחיי היומיום שלו מלאים בכעס ורוך בו־זמנית.',
+    intro: 'הספר הוא אוסף של 331 קטעים קצרים, פתגמים, הרהורים ומשפטי ברכה, שנכתבו בערבית ותורגמו או נכתבו בעברית ובאנגלית. הקול שלו הוא של אדם בשנות השישים שלו, נהג מונית ביפו ומהנדס לשעבר שהעסקים שלו קרסו. הוא קשור למשפחה מנצרת, סרקסטי ומשתעשע, וחיי היומיום שלו מלאים בכעס ורוך בו־זמנית.',
     themesTitle: 'הרעיונות החוזרים',
     themes: [
       ['אלוהים כהמצאה אנושית.', 'האדם ברא את אלוהים מפחד, ואלוהים "סיים את תפקידו" ועזב. ובכל זאת יש תפילות, ברכות על יין ופנייה ישירה לאלוהים עם שאלות.'],
@@ -15,7 +15,7 @@ window.REVIEW = {
     closing: 'בסיכום: ספר כן, חד ולא תמיד נוח. הוא לא מציע תשובות, אלא מזמין לחשוב, לחייך ולפעמים גם להתעצבן.'
   },
   ar: {
-    intro: 'الكتاب مجموعة من 336 نصًّا قصيرًا: أمثال وتأملات وعبارات مباركة، كُتبت بالعربية ثم تُرجمت إلى العبرية والإنجليزية أو كُتبت بهما. صوته صوت رجل في الستينيات من عمره، سائق تاكسي في يافا ومهندس سابق انهارت أعماله. هو مرتبط بعائلة من الناصرة، ساخر ومحبّ للدعابة، وحياته اليومية مليئة بالغضب والحنان في آنٍ واحد.',
+    intro: 'الكتاب مجموعة من 331 نصًّا قصيرًا: أمثال وتأملات وعبارات مباركة، كُتبت بالعربية ثم تُرجمت إلى العبرية والإنجليزية أو كُتبت بهما. صوته صوت رجل في الستينيات من عمره، سائق تاكسي في يافا ومهندس سابق انهارت أعماله. هو مرتبط بعائلة من الناصرة، ساخر ومحبّ للدعابة، وحياته اليومية مليئة بالغضب والحنان في آنٍ واحد.',
     themesTitle: 'الأفكار المتكرّرة',
     themes: [
       ['الله اختراع بشري.', 'الإنسان خلق الله من الخوف، والله "أنهى مهمته" ورحل. ومع ذلك هناك صلوات، وبركات على الخمر، وتوجّه مباشر إلى الله بالأسئلة.'],
@@ -28,7 +28,7 @@ window.REVIEW = {
     closing: 'باختصار: كتاب صادق وحادّ وليس مريحًا دائمًا. لا يقدّم إجابات، بل يدعوك إلى التفكير، وإلى الابتسام، وأحيانًا إلى الغضب.'
   },
   en: {
-    intro: 'The book is a collection of 336 short pieces: sayings, reflections and blessings, written in Arabic and translated into, or written in, Hebrew and English. Its voice is that of a man in his sixties, a taxi driver in Jaffa and a former engineer whose businesses collapsed. He is tied to a family from Nazareth, sarcastic and playful, and his everyday life is full of anger and tenderness at the same time.',
+    intro: 'The book is a collection of 331 short pieces: sayings, reflections and blessings, written in Arabic and translated into, or written in, Hebrew and English. Its voice is that of a man in his sixties, a taxi driver in Jaffa and a former engineer whose businesses collapsed. He is tied to a family from Nazareth, sarcastic and playful, and his everyday life is full of anger and tenderness at the same time.',
     themesTitle: 'Recurring ideas',
     themes: [
       ['God as a human invention.', 'Man created God out of fear, and God “finished his job” and left. And yet there are prayers, blessings over wine, and questions put straight to God.'],
