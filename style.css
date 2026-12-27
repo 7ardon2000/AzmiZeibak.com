@@ -81,19 +81,19 @@ html[lang=he] .turn { font: 15px var(--he); }
 .quote .tx p:last-child { margin-bottom: 0; }
 .quote .tx[lang=ar] { font: 31px/1.8 var(--ar); }
 .quote .tx[lang=he] { font: 28px/1.55 var(--he); }
-.quote .tx[lang=en] { font: 30px/1.4 var(--en); }
+.quote .tx[lang=en], .quote .tx[lang=el] { font: 30px/1.4 var(--en); }
 .quote.head .tx p:first-child { font-weight: 700; }
-.quote.head .tx[lang=en] p:first-child { font-weight: 600; }
+.quote.head .tx[lang=en] p:first-child, .quote.head .tx[lang=el] p:first-child { font-weight: 600; }
 .quote.multi .tx[lang=ar] { font-size: 25px; }
 .quote.multi .tx[lang=he] { font-size: 22.5px; }
-.quote.multi .tx[lang=en] { font-size: 24px; }
+.quote.multi .tx[lang=en], .quote.multi .tx[lang=el] { font-size: 24px; }
 .quote .tx + .tx { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
 .quote.long .tx[lang=ar] { font-size: 23px; }
 .quote.long .tx[lang=he] { font-size: 21px; }
-.quote.long .tx[lang=en] { font-size: 22px; }
+.quote.long .tx[lang=en], .quote.long .tx[lang=el] { font-size: 22px; }
 .quote.long.multi .tx[lang=ar] { font-size: 20px; }
 .quote.long.multi .tx[lang=he] { font-size: 18.5px; }
-.quote.long.multi .tx[lang=en] { font-size: 19px; }
+.quote.long.multi .tx[lang=en], .quote.long.multi .tx[lang=el] { font-size: 19px; }
 
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 44px; padding: 0 22px; border-radius: 10px;
@@ -147,11 +147,11 @@ html[lang=he] .about h2, html[lang=he] .gallery h2 { font: 700 21px var(--he); }
 .about-body .col p.bq { text-align: center; color: var(--accent); margin-bottom: 18px; text-wrap: balance; }
 .about-body .col[lang=ar] { font: 20px/1.85 var(--ar); }
 .about-body .col[lang=he] { font: 18.5px/1.6 var(--he); }
-.about-body .col[lang=en] { font: 20px/1.5 var(--en); }
-.about-body .col[lang=en] p.bq { font-style: italic; }
+.about-body .col[lang=en], .about-body .col[lang=el] { font: 20px/1.5 var(--en); }
+.about-body .col[lang=en] p.bq, .about-body .col[lang=el] p.bq { font-style: italic; }
 .about-body.multi .col[lang=ar] { font-size: 18px; }
 .about-body.multi .col[lang=he] { font-size: 16.5px; }
-.about-body.multi .col[lang=en] { font-size: 18px; }
+.about-body.multi .col[lang=en], .about-body.multi .col[lang=el] { font-size: 18px; }
 .about-body .col[dir=rtl] { text-align: right; }
 .about-body .col[dir=ltr] { text-align: left; }
 
@@ -171,17 +171,17 @@ html[lang=he] .review h2 { font: 700 21px var(--he); }
 .review-body .col h3 { margin: 18px 0 10px; font-size: 1em; font-weight: 700; color: var(--ink); }
 .review-body .col ul { margin: 0; padding: 0; list-style: none; }
 .review-body .col li b { font-weight: 700; }
-.review-body .col[lang=en] li b { font-weight: 600; }
+.review-body .col[lang=en] li b, .review-body .col[lang=el] li b { font-weight: 600; }
 .review-body .col .closing { margin-top: 16px; font-style: italic; }
 .review-body .col[lang=ar] .closing, .review-body .col[lang=he] .closing { font-style: normal; font-weight: 700; }
 .review-body .more { display: none; }
 .review-body.open .more { display: block; }
 .review-body .col[lang=ar] { font: 18.5px/1.85 var(--ar); text-align: right; }
 .review-body .col[lang=he] { font: 17px/1.6 var(--he); text-align: right; }
-.review-body .col[lang=en] { font: 18.5px/1.5 var(--en); text-align: left; }
+.review-body .col[lang=en], .review-body .col[lang=el] { font: 18.5px/1.5 var(--en); text-align: left; }
 .review-body.multi .col[lang=ar] { font-size: 17px; }
 .review-body.multi .col[lang=he] { font-size: 15.5px; }
-.review-body.multi .col[lang=en] { font-size: 16.5px; }
+.review-body.multi .col[lang=en], .review-body.multi .col[lang=el] { font-size: 16.5px; }
 .review-toggle { height: 38px; font-size: 15px; }
 
 .thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
@@ -234,10 +234,10 @@ html[dir=rtl] .lb-next svg { transform: none; }
   .lb-prev, .lb-next { top: auto; bottom: 8px; margin: 0; }
   .quote .tx[lang=ar] { font-size: 25px; }
   .quote .tx[lang=he] { font-size: 23px; }
-  .quote .tx[lang=en] { font-size: 24px; }
+.quote .tx[lang=en], .quote .tx[lang=el] { font-size: 24px; }
   .quote.multi .tx[lang=ar], .quote.long .tx[lang=ar] { font-size: 21px; }
   .quote.multi .tx[lang=he], .quote.long .tx[lang=he] { font-size: 19.5px; }
-  .quote.multi .tx[lang=en], .quote.long .tx[lang=en] { font-size: 20px; }
+.quote.multi .tx[lang=en], .quote.long .tx[lang=en], .quote.multi .tx[lang=el], .quote.long .tx[lang=el] { font-size: 20px; }
   .sheet-in { padding: 18px 18px 20px; }
 }
 

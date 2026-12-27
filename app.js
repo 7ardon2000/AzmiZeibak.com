@@ -7,15 +7,15 @@
   const QUOTES = window.QUOTES;
   const WEB3FORMS_KEY = 'ef3ba422-cc1d-4530-a9d8-f5b8af5e0cb0';   // public by design; tied to the author's inbox
   const LANGS = ['ar', 'he', 'en'];
-  const DIR = { ar: 'rtl', he: 'rtl', en: 'ltr' };
-  const EDITIONS = ['Trilingual', 'Arabic', 'Hebrew', 'English'];
+  const DIR = { ar: 'rtl', he: 'rtl', en: 'ltr', el: 'ltr' };      // 'el' (Greek) is its own option, not part of 'all'
+  const EDITIONS = ['Trilingual', 'Arabic', 'Hebrew', 'English', 'Greek'];
 
   const UI = {
     en: {
       title: 'Scattered Ideas', author: 'Azmi Zeibak', another: 'Another one', request: 'Request the book',
       formTitle: 'Request the book', lead: 'Leave your details and Azmi will send you the book by email.',
       name: 'Name', email: 'Email', edition: 'Edition', message: 'Message (optional)', send: 'Send request', sending: 'Sending…',
-      editions: ['Trilingual (Arabic, Hebrew, English)', 'Arabic', 'Hebrew', 'English'],
+      editions: ['Trilingual (Arabic, Hebrew, English)', 'Arabic', 'Hebrew', 'English', "Greek"],
       fine: 'Your details are used only to send you the book.',
       missing: 'Please fill in your name and a valid email address.', failed: 'The request could not be sent. Please try again in a moment.',
       doneTitle: 'Thank you', done: 'Your request was sent. Azmi will email you the book.', rights: 'All rights reserved.',
@@ -28,7 +28,7 @@
       title: 'أفكار متناثرة', author: 'عزمي زيبق', another: 'فكرة أخرى', request: 'اطلب الكتاب',
       formTitle: 'اطلب الكتاب', lead: 'اترك تفاصيلك وسيرسل لك عزمي الكتاب بالبريد الإلكتروني.',
       name: 'الاسم', email: 'البريد الإلكتروني', edition: 'النسخة', message: 'رسالة (اختياري)', send: 'أرسل الطلب', sending: 'جارٍ الإرسال…',
-      editions: ['ثلاثية اللغة (عربي، عبري، إنجليزي)', 'عربي', 'عبري', 'إنجليزي'],
+      editions: ['ثلاثية اللغة (عربي، عبري، إنجليزي)', 'عربي', 'عبري', 'إنجليزي', "يوناني"],
       fine: 'تُستخدم تفاصيلك فقط لإرسال الكتاب إليك.',
       missing: 'يرجى كتابة اسمك وبريد إلكتروني صحيح.', failed: 'تعذّر إرسال الطلب. يرجى المحاولة بعد قليل.',
       doneTitle: 'شكرًا لك', done: 'وصل طلبك، وسيرسل لك عزمي الكتاب بالبريد الإلكتروني.', rights: 'جميع الحقوق محفوظة.',
@@ -41,7 +41,7 @@
       title: 'רעיונות מפוזרים', author: 'עזמי ז׳ייבק', another: 'עוד אחד', request: 'לבקשת הספר',
       formTitle: 'לבקשת הספר', lead: 'השאירו פרטים ועזמי ישלח לכם את הספר במייל.',
       name: 'שם', email: 'אימייל', edition: 'מהדורה', message: 'הודעה (לא חובה)', send: 'שליחת הבקשה', sending: 'שולח…',
-      editions: ['תלת־לשונית (ערבית, עברית, אנגלית)', 'ערבית', 'עברית', 'אנגלית'],
+      editions: ['תלת־לשונית (ערבית, עברית, אנגלית)', 'ערבית', 'עברית', 'אנגלית', "יוונית"],
       fine: 'הפרטים משמשים רק לשליחת הספר אליכם.',
       missing: 'נא למלא שם וכתובת אימייל תקינה.', failed: 'לא ניתן היה לשלוח את הבקשה. נסו שוב בעוד רגע.',
       doneTitle: 'תודה', done: 'הבקשה נשלחה. עזמי ישלח לכם את הספר במייל.', rights: 'כל הזכויות שמורות.',
@@ -49,14 +49,47 @@
       photo: 'תמונה מתוך הספר', prev: 'הקודמת', next: 'הבאה', close: 'סגירה',
       review: 'לפי ChatGPT', reviewSub: 'קריאה בספר מאת בינה מלאכותית',
       more: 'לקריאת הסקירה המלאה', less: 'הצג פחות'
+    },
+    el: {
+      title: "Σκόρπιες ιδέες",
+      author: "Αζμί Ζεϊμπάκ",
+      another: "Άλλη μία",
+      request: "Ζητήστε το βιβλίο",
+      formTitle: "Ζητήστε το βιβλίο",
+      lead: "Αφήστε τα στοιχεία σας και ο Αζμί θα σας στείλει το βιβλίο με email.",
+      name: "Όνομα",
+      email: "Email",
+      edition: "Έκδοση",
+      message: "Μήνυμα (προαιρετικό)",
+      send: "Αποστολή αιτήματος",
+      sending: "Αποστολή…",
+      editions: ["Τρίγλωσση (αραβικά, εβραϊκά, αγγλικά)", "Αραβικά", "Εβραϊκά", "Αγγλικά", "Ελληνικά"],
+      fine: "Τα στοιχεία σας χρησιμοποιούνται μόνο για να σας σταλεί το βιβλίο.",
+      missing: "Συμπληρώστε το όνομά σας και μια έγκυρη διεύθυνση email.",
+      failed: "Δεν ήταν δυνατή η αποστολή του αιτήματος. Δοκιμάστε ξανά σε λίγο.",
+      doneTitle: "Ευχαριστούμε",
+      done: "Το αίτημά σας στάλθηκε. Ο Αζμί θα σας στείλει το βιβλίο με email.",
+      rights: "Με την επιφύλαξη παντός δικαιώματος.",
+      turn: "Γυρίστε το βιβλίο",
+      turnBack: "Πίσω στο εξώφυλλο",
+      about: "Για το βιβλίο",
+      gallery: "Από το βιβλίο",
+      photo: "Φωτογραφία από το βιβλίο",
+      prev: "Προηγούμενη",
+      next: "Επόμενη",
+      close: "Κλείσιμο",
+      review: "Σύμφωνα με το ChatGPT",
+      reviewSub: "Μια ανάγνωση του βιβλίου από την τεχνητή νοημοσύνη",
+      more: "Διαβάστε ολόκληρη την κριτική",
+      less: "Εμφάνιση λιγότερων"
     }
   };
 
   // ------------------------------------------------------------------ language
   let lang = localStorage.getItem('si-lang');
-  if (!['all', 'ar', 'he', 'en'].includes(lang)) {
+  if (!['all', 'ar', 'he', 'en', 'el'].includes(lang)) {
     const nav = (navigator.language || 'en').slice(0, 2);
-    lang = nav === 'ar' ? 'ar' : nav === 'he' || nav === 'iw' ? 'he' : 'all';
+    lang = nav === 'ar' ? 'ar' : nav === 'he' || nav === 'iw' ? 'he' : nav === 'el' ? 'el' : 'all';
   }
   const shown = () => (lang === 'all' ? LANGS : [lang]);
   const ui = () => UI[lang === 'all' ? 'en' : lang];
@@ -98,7 +131,7 @@
     $('#done-title').textContent = u.doneTitle;
     $('#done-text').textContent = u.done;
     const sel = $('#edition');
-    const keep = sel.value || { all: 'Trilingual', ar: 'Arabic', he: 'Hebrew', en: 'English' }[l];
+    const keep = sel.value || { all: 'Trilingual', ar: 'Arabic', he: 'Hebrew', en: 'English', el: 'Greek' }[l];
     sel.innerHTML = EDITIONS.map((v, i) => `<option value="${v}">${esc(u.editions[i])}</option>`).join('');
     sel.value = keep;
     document.title = `${u.title} · ${u.author}`;
@@ -271,7 +304,7 @@
       email,
       edition: f.edition.value,
       message: f.message.value.trim() || '-',
-      'site language': { all: 'All', ar: 'Arabic', he: 'Hebrew', en: 'English' }[lang],
+      'site language': { all: 'All', ar: 'Arabic', he: 'Hebrew', en: 'English', el: 'Greek' }[lang],
       botcheck: ''
     };
     try {
