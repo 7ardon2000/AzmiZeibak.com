@@ -7,15 +7,16 @@
   const QUOTES = window.QUOTES;
   const WEB3FORMS_KEY = 'ef3ba422-cc1d-4530-a9d8-f5b8af5e0cb0';   // public by design; tied to the author's inbox
   const LANGS = ['ar', 'he', 'en'];
-  const DIR = { ar: 'rtl', he: 'rtl', en: 'ltr', el: 'ltr' };      // 'el' (Greek) is its own option, not part of 'all'
-  const EDITIONS = ['Trilingual', 'Arabic', 'Hebrew', 'English', 'Greek'];
+  const DIR = { ar: 'rtl', he: 'rtl', en: 'ltr' };
+  const EDITIONS = ['Trilingual', 'Arabic', 'Hebrew', 'English'];
+  const EXTRA = window.EXTRA_LANGS || [];   // translations (Greek, German, Spanish...): own options, not part of 'all'
 
   const UI = {
     en: {
       title: 'Scattered Ideas', author: 'Azmi Zeibak', another: 'Another one', request: 'Request the book',
       formTitle: 'Request the book', lead: 'Leave your details and Azmi will send you the book by email.',
       name: 'Name', email: 'Email', edition: 'Edition', message: 'Message (optional)', send: 'Send request', sending: 'Sending…',
-      editions: ['Trilingual (Arabic, Hebrew, English)', 'Arabic', 'Hebrew', 'English', "Greek"],
+      editions: ['Trilingual (Arabic, Hebrew, English)', 'Arabic', 'Hebrew', 'English'],
       fine: 'Your details are used only to send you the book.',
       missing: 'Please fill in your name and a valid email address.', failed: 'The request could not be sent. Please try again in a moment.',
       doneTitle: 'Thank you', done: 'Your request was sent. Azmi will email you the book.', rights: 'All rights reserved.',
@@ -49,47 +50,35 @@
       photo: 'תמונה מתוך הספר', prev: 'הקודמת', next: 'הבאה', close: 'סגירה',
       review: 'לפי ChatGPT', reviewSub: 'קריאה בספר מאת בינה מלאכותית',
       more: 'לקריאת הסקירה המלאה', less: 'הצג פחות'
-    },
-    el: {
-      title: "Σκόρπιες ιδέες",
-      author: "Αζμί Ζεϊμπάκ",
-      another: "Άλλη μία",
-      request: "Ζητήστε το βιβλίο",
-      formTitle: "Ζητήστε το βιβλίο",
-      lead: "Αφήστε τα στοιχεία σας και ο Αζμί θα σας στείλει το βιβλίο με email.",
-      name: "Όνομα",
-      email: "Email",
-      edition: "Έκδοση",
-      message: "Μήνυμα (προαιρετικό)",
-      send: "Αποστολή αιτήματος",
-      sending: "Αποστολή…",
-      editions: ["Τρίγλωσση (αραβικά, εβραϊκά, αγγλικά)", "Αραβικά", "Εβραϊκά", "Αγγλικά", "Ελληνικά"],
-      fine: "Τα στοιχεία σας χρησιμοποιούνται μόνο για να σας σταλεί το βιβλίο.",
-      missing: "Συμπληρώστε το όνομά σας και μια έγκυρη διεύθυνση email.",
-      failed: "Δεν ήταν δυνατή η αποστολή του αιτήματος. Δοκιμάστε ξανά σε λίγο.",
-      doneTitle: "Ευχαριστούμε",
-      done: "Το αίτημά σας στάλθηκε. Ο Αζμί θα σας στείλει το βιβλίο με email.",
-      rights: "Με την επιφύλαξη παντός δικαιώματος.",
-      turn: "Γυρίστε το βιβλίο",
-      turnBack: "Πίσω στο εξώφυλλο",
-      about: "Για το βιβλίο",
-      gallery: "Από το βιβλίο",
-      photo: "Φωτογραφία από το βιβλίο",
-      prev: "Προηγούμενη",
-      next: "Επόμενη",
-      close: "Κλείσιμο",
-      review: "Σύμφωνα με το ChatGPT",
-      reviewSub: "Μια ανάγνωση του βιβλίου από την τεχνητή νοημοσύνη",
-      more: "Διαβάστε ολόκληρη την κριτική",
-      less: "Εμφάνιση λιγότερων"
     }
   };
 
+  // translations: interface, edition names, language buttons, review (data/langs.js, written by build_site.py)
+  const EDITION_OF = { all: 'Trilingual', ar: 'Arabic', he: 'Hebrew', en: 'English' };
+  EXTRA.forEach(x => {
+    DIR[x.code] = 'ltr';
+    EDITIONS.push(x.edition);
+    EDITION_OF[x.code] = x.edition;
+    UI[x.code] = Object.assign({}, x.ui, { editions: x.ui.editions.slice(0, 4) });
+    if (window.REVIEW && x.review) window.REVIEW[x.code] = x.review;
+  });
+  EXTRA.forEach(x => {
+    ['en', 'ar', 'he'].forEach(k => UI[k].editions.push(x.edition_names[k] || x.button));
+    EXTRA.forEach(y => UI[y.code].editions.push(y.code === x.code ? y.ui.editions[4] : x.button));
+  });
+  const langNav = document.getElementById('langs');
+  EXTRA.forEach(x => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.lang = x.code; b.lang = x.code; b.textContent = x.button;
+    langNav.appendChild(b);
+  });
+
   // ------------------------------------------------------------------ language
   let lang = localStorage.getItem('si-lang');
-  if (!['all', 'ar', 'he', 'en', 'el'].includes(lang)) {
+  const CODES = ['all', 'ar', 'he', 'en', ...EXTRA.map(x => x.code)];
+  if (!CODES.includes(lang)) {
     const nav = (navigator.language || 'en').slice(0, 2);
-    lang = nav === 'ar' ? 'ar' : nav === 'he' || nav === 'iw' ? 'he' : nav === 'el' ? 'el' : 'all';
+    lang = nav === 'iw' ? 'he' : nav !== 'en' && CODES.includes(nav) ? nav : 'all';
   }
   const shown = () => (lang === 'all' ? LANGS : [lang]);
   const ui = () => UI[lang === 'all' ? 'en' : lang];
@@ -131,7 +120,7 @@
     $('#done-title').textContent = u.doneTitle;
     $('#done-text').textContent = u.done;
     const sel = $('#edition');
-    const keep = sel.value || { all: 'Trilingual', ar: 'Arabic', he: 'Hebrew', en: 'English', el: 'Greek' }[l];
+    const keep = sel.value || EDITION_OF[l];
     sel.innerHTML = EDITIONS.map((v, i) => `<option value="${v}">${esc(u.editions[i])}</option>`).join('');
     sel.value = keep;
     document.title = `${u.title} · ${u.author}`;
@@ -304,7 +293,7 @@
       email,
       edition: f.edition.value,
       message: f.message.value.trim() || '-',
-      'site language': { all: 'All', ar: 'Arabic', he: 'Hebrew', en: 'English', el: 'Greek' }[lang],
+      'site language': lang === 'all' ? 'All' : EDITION_OF[lang],
       botcheck: ''
     };
     try {
