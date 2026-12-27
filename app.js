@@ -293,7 +293,7 @@
       email,
       edition: f.edition.value,
       message: f.message.value.trim() || '-',
-      'site language': lang === 'all' ? 'All' : EDITION_OF[lang],
+      'site language': lang === 'all' ? 'Trilingual (Arabic, Hebrew, English)' : EDITION_OF[lang],
       botcheck: ''
     };
     try {
