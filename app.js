@@ -5,7 +5,6 @@
 (function () {
   'use strict';
   const QUOTES = window.QUOTES;
-  const BIT_PHONE = '052-327-9303';                                 // the author's number for Bit payments (Israel)
   const WEB3FORMS_KEY = 'ef3ba422-cc1d-4530-a9d8-f5b8af5e0cb0';   // public by design; tied to the author's inbox
   const LANGS = ['ar', 'he', 'en'];
   const DIR = { ar: 'rtl', he: 'rtl', en: 'ltr' };
@@ -24,8 +23,7 @@
       turn: 'Turn the book over', turnBack: 'Back to the front', about: 'About the book', gallery: 'From the book',
       photo: 'Photo from the book', prev: 'Previous', next: 'Next', close: 'Close',
       review: 'According to ChatGPT', reviewSub: 'A reading of the book by artificial intelligence',
-      more: 'Read the whole review', less: 'Show less',
-      bit: "In Israel: 75 shekels with the Bit app to {phone}"
+      more: 'Read the whole review', less: 'Show less'
     },
     ar: {
       title: 'أفكار متناثرة', author: 'عزمي زيبق', another: 'فكرة أخرى', request: 'اطلب الكتاب',
@@ -38,8 +36,7 @@
       turn: 'اقلب الكتاب', turnBack: 'إلى الغلاف الأمامي', about: 'عن الكتاب', gallery: 'من الكتاب',
       photo: 'صورة من الكتاب', prev: 'السابقة', next: 'التالية', close: 'إغلاق',
       review: 'بحسب ChatGPT', reviewSub: 'قراءة في الكتاب بقلم الذكاء الاصطناعي',
-      more: 'اقرأ المراجعة كاملة', less: 'عرض أقل',
-      bit: "في إسرائيل: 75 شيكل عبر تطبيق Bit إلى الرقم {phone}"
+      more: 'اقرأ المراجعة كاملة', less: 'عرض أقل'
     },
     he: {
       title: 'רעיונות מפוזרים', author: 'עזמי ז׳ייבק', another: 'עוד אחד', request: 'לבקשת הספר',
@@ -52,8 +49,7 @@
       turn: 'הפכו את הספר', turnBack: 'חזרה לכריכה', about: 'על הספר', gallery: 'מתוך הספר',
       photo: 'תמונה מתוך הספר', prev: 'הקודמת', next: 'הבאה', close: 'סגירה',
       review: 'לפי ChatGPT', reviewSub: 'קריאה בספר מאת בינה מלאכותית',
-      more: 'לקריאת הסקירה המלאה', less: 'הצג פחות',
-      bit: "בישראל: 75 ש״ח באפליקציית ביט למספר {phone}"
+      more: 'לקריאת הסקירה המלאה', less: 'הצג פחות'
     }
   };
 
@@ -113,9 +109,6 @@
     renderAbout();
     renderReview();
     $('#rights').innerHTML = shown().map(k => `<p lang="${k}" dir="${DIR[k]}">© 2027 ${UI[k].author}. ${UI[k].rights}</p>`).join('');
-    const phone = `<a href="tel:${BIT_PHONE.replace(/-/g, '')}" dir="ltr">${BIT_PHONE}</a>`;
-    $('#bit').innerHTML = shown().filter(k => UI[k].bit).map(k =>
-      `<p lang="${k}" dir="${DIR[k]}">${esc(UI[k].bit).replace('{phone}', phone)}</p>`).join('');
     $('#req-title').textContent = u.formTitle;
     $('#req-lead').textContent = u.lead;
     $('#l-name').textContent = u.name;

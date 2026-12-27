@@ -41,8 +41,7 @@ window.EXTRA_LANGS = [
    "review": "Σύμφωνα με το ChatGPT",
    "reviewSub": "Μια ανάγνωση του βιβλίου από την τεχνητή νοημοσύνη",
    "more": "Διαβάστε ολόκληρη την κριτική",
-   "less": "Εμφάνιση λιγότερων",
-   "bit": "Στο Ισραήλ: 75 σέκελ μέσω της εφαρμογής Bit στο {phone}"
+   "less": "Εμφάνιση λιγότερων"
   },
   "edition_names": {
    "en": "Greek",
@@ -122,8 +121,7 @@ window.EXTRA_LANGS = [
    "review": "Laut ChatGPT",
    "reviewSub": "Das Buch, gelesen von einer künstlichen Intelligenz",
    "more": "Ganze Rezension lesen",
-   "less": "Weniger anzeigen",
-   "bit": "In Israel: 75 Schekel per Bit-App an {phone}"
+   "less": "Weniger anzeigen"
   },
   "edition_names": {
    "en": "German",
@@ -203,8 +201,7 @@ window.EXTRA_LANGS = [
    "review": "Según ChatGPT",
    "reviewSub": "Una lectura del libro hecha por inteligencia artificial",
    "more": "Leer la reseña completa",
-   "less": "Mostrar menos",
-   "bit": "En Israel: 75 séqueles con la aplicación Bit al {phone}"
+   "less": "Mostrar menos"
   },
   "edition_names": {
    "en": "Spanish",
