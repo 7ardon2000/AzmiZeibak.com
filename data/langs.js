@@ -41,7 +41,8 @@ window.EXTRA_LANGS = [
    "review": "Σύμφωνα με το ChatGPT",
    "reviewSub": "Μια ανάγνωση του βιβλίου από την τεχνητή νοημοσύνη",
    "more": "Διαβάστε ολόκληρη την κριτική",
-   "less": "Εμφάνιση λιγότερων"
+   "less": "Εμφάνιση λιγότερων",
+   "authorPhotos": "Φωτογραφίες του Αζμί Ζεϊμπάκ"
   },
   "edition_names": {
    "en": "Greek",
@@ -121,7 +122,8 @@ window.EXTRA_LANGS = [
    "review": "Laut ChatGPT",
    "reviewSub": "Das Buch, gelesen von einer künstlichen Intelligenz",
    "more": "Ganze Rezension lesen",
-   "less": "Weniger anzeigen"
+   "less": "Weniger anzeigen",
+   "authorPhotos": "Fotos von Azmi Zeibak"
   },
   "edition_names": {
    "en": "German",
@@ -201,7 +203,8 @@ window.EXTRA_LANGS = [
    "review": "Según ChatGPT",
    "reviewSub": "Una lectura del libro hecha por inteligencia artificial",
    "more": "Leer la reseña completa",
-   "less": "Mostrar menos"
+   "less": "Mostrar menos",
+   "authorPhotos": "Fotos de Azmi Zeibak"
   },
   "edition_names": {
    "en": "Spanish",
@@ -281,7 +284,8 @@ window.EXTRA_LANGS = [
    "review": "Selon ChatGPT",
    "reviewSub": "Une lecture du livre par une intelligence artificielle",
    "more": "Lire toute la critique",
-   "less": "Afficher moins"
+   "less": "Afficher moins",
+   "authorPhotos": "Photos d’Azmi Zeibak"
   },
   "edition_names": {
    "en": "French",

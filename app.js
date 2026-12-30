@@ -23,7 +23,8 @@
       turn: 'Turn the book over', turnBack: 'Back to the front', about: 'About the book', gallery: 'From the book',
       photo: 'Photo from the book', prev: 'Previous', next: 'Next', close: 'Close',
       review: 'According to ChatGPT', reviewSub: 'A reading of the book by artificial intelligence',
-      more: 'Read the whole review', less: 'Show less'
+      more: 'Read the whole review', less: 'Show less',
+      authorPhotos: "Photos of Azmi Zeibak"
     },
     ar: {
       title: 'أفكار متناثرة', author: 'عزمي زيبق', another: 'فكرة أخرى', request: 'اطلب الكتاب',
@@ -36,7 +37,8 @@
       turn: 'اقلب الكتاب', turnBack: 'إلى الغلاف الأمامي', about: 'عن الكتاب', gallery: 'من الكتاب',
       photo: 'صورة من الكتاب', prev: 'السابقة', next: 'التالية', close: 'إغلاق',
       review: 'بحسب ChatGPT', reviewSub: 'قراءة في الكتاب بقلم الذكاء الاصطناعي',
-      more: 'اقرأ المراجعة كاملة', less: 'عرض أقل'
+      more: 'اقرأ المراجعة كاملة', less: 'عرض أقل',
+      authorPhotos: "صور عزمي زيبق"
     },
     he: {
       title: 'רעיונות מפוזרים', author: 'עזמי ז׳ייבק', another: 'עוד אחד', request: 'לבקשת הספר',
@@ -49,7 +51,8 @@
       turn: 'הפכו את הספר', turnBack: 'חזרה לכריכה', about: 'על הספר', gallery: 'מתוך הספר',
       photo: 'תמונה מתוך הספר', prev: 'הקודמת', next: 'הבאה', close: 'סגירה',
       review: 'לפי ChatGPT', reviewSub: 'קריאה בספר מאת בינה מלאכותית',
-      more: 'לקריאת הסקירה המלאה', less: 'הצג פחות'
+      more: 'לקריאת הסקירה המלאה', less: 'הצג פחות',
+      authorPhotos: "תמונות של עזמי ז׳ייבק"
     }
   };
 
@@ -94,6 +97,8 @@
     doc.dir = l === 'all' ? 'ltr' : DIR[l];
     $('#brand').textContent = u.title;
     $('#byline').textContent = u.author;
+    $('#byline').title = u.authorPhotos || '';
+    $('#byline').setAttribute('aria-label', u.authorPhotos || u.author);
     $('#another').textContent = u.another;
     $('#request').textContent = u.request;
     $('#cover').src = `img/cover_${l}.jpg`;
@@ -221,20 +226,26 @@
   if (!PHOTOS.length) $('#gallery').hidden = true;
   $('#thumbs').innerHTML = PHOTOS.map((p, i) =>
     `<button type="button" class="thumb" data-i="${i}"><img src="${p.thumb}" alt="" loading="lazy"></button>`).join('');
+  const AUTHOR_PHOTOS = window.AUTHOR_PHOTOS || [];   // portraits of the author: click his name in the header
+  let set = PHOTOS, isAuthor = false;                 // which photos the viewer is showing
   function lbShow(i) {
-    li = (i + PHOTOS.length) % PHOTOS.length;
-    lbImg.src = PHOTOS[li].src;
-    lbImg.alt = `${ui().photo} ${li + 1}/${PHOTOS.length}`;
-    $('#lb-count').textContent = `${li + 1} / ${PHOTOS.length}`;
-    [li + 1, li - 1].forEach(k => { new Image().src = PHOTOS[(k + PHOTOS.length) % PHOTOS.length].src; });
+    li = (i + set.length) % set.length;
+    lbImg.src = set[li].src;
+    lbImg.alt = `${isAuthor ? ui().author : ui().photo} ${li + 1}/${set.length}`;
+    $('#lb-count').textContent = `${li + 1} / ${set.length}`;
+    [li + 1, li - 1].forEach(k => { new Image().src = set[(k + set.length) % set.length].src; });
   }
   const rtl = () => document.documentElement.dir === 'rtl';
   $('#thumbs').addEventListener('click', ev => {
     const b = ev.target.closest('.thumb');
     if (!b) return;
+    set = PHOTOS; isAuthor = false;
     lbShow(+b.dataset.i);
     lb.showModal();
   });
+  if (AUTHOR_PHOTOS.length) {
+    $('#byline').addEventListener('click', () => { set = AUTHOR_PHOTOS; isAuthor = true; lbShow(0); lb.showModal(); });
+  } else $('#byline').disabled = true;
   $('#lb-prev').addEventListener('click', () => lbShow(li - 1));
   $('#lb-next').addEventListener('click', () => lbShow(li + 1));
   $('#lb-close').addEventListener('click', () => lb.close());
