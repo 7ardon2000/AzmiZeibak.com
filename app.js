@@ -96,7 +96,7 @@
     doc.lang = l === 'all' ? 'en' : l;
     doc.dir = l === 'all' ? 'ltr' : DIR[l];
     $('#brand').textContent = u.title;
-    $('#byline').textContent = u.author;
+    $('#byline-name').textContent = u.author;
     $('#byline').title = u.authorPhotos || '';
     $('#byline').setAttribute('aria-label', u.authorPhotos || u.author);
     $('#another').textContent = u.another;
@@ -245,7 +245,11 @@
   });
   if (AUTHOR_PHOTOS.length) {
     $('#byline').addEventListener('click', () => { set = AUTHOR_PHOTOS; isAuthor = true; lbShow(0); lb.showModal(); });
-  } else $('#byline').disabled = true;
+    setTimeout(() => $('#byline').classList.add('hint'), 3000);     // one soft pulse around the photo, once per visit
+  } else {
+    $('#byline').disabled = true;
+    $('#byline .avatar').hidden = true;
+  }
   $('#lb-prev').addEventListener('click', () => lbShow(li - 1));
   $('#lb-next').addEventListener('click', () => lbShow(li + 1));
   $('#lb-close').addEventListener('click', () => lb.close());
