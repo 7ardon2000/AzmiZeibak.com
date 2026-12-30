@@ -6,7 +6,7 @@
   'use strict';
   const QUOTES = window.QUOTES;
   const WEB3FORMS_KEY = 'ef3ba422-cc1d-4530-a9d8-f5b8af5e0cb0';   // public by design; tied to the author's inbox
-  const LANGS = ['ar', 'he', 'en'];
+  const LANGS = ['en', 'he', 'ar'];   // trilingual order, as on the book's cover
   const DIR = { ar: 'rtl', he: 'rtl', en: 'ltr' };
   const EDITIONS = ['Trilingual', 'Arabic', 'Hebrew', 'English'];
   const EXTRA = window.EXTRA_LANGS || [];   // translations (Greek, German, Spanish...): own options, not part of 'all'
@@ -16,7 +16,7 @@
       title: 'Scattered Ideas', author: 'Azmi Zeibak', another: 'Another one', request: 'Request the book',
       formTitle: 'Request the book', lead: 'Leave your details and Azmi will send you the book by email.',
       name: 'Name', email: 'Email', edition: 'Edition', message: 'Message (optional)', send: 'Send request', sending: 'Sending…',
-      editions: ['Trilingual (Arabic, Hebrew, English)', 'Arabic', 'Hebrew', 'English'],
+      editions: ['Trilingual (English, Hebrew, Arabic)', 'Arabic', 'Hebrew', 'English'],
       fine: 'Your details are used only to send you the book.',
       missing: 'Please fill in your name and a valid email address.', failed: 'The request could not be sent. Please try again in a moment.',
       doneTitle: 'Thank you', done: 'Your request was sent. Azmi will email you the book.', rights: 'All rights reserved.',
@@ -29,7 +29,7 @@
       title: 'أفكار متناثرة', author: 'عزمي زيبق', another: 'فكرة أخرى', request: 'اطلب الكتاب',
       formTitle: 'اطلب الكتاب', lead: 'اترك تفاصيلك وسيرسل لك عزمي الكتاب بالبريد الإلكتروني.',
       name: 'الاسم', email: 'البريد الإلكتروني', edition: 'النسخة', message: 'رسالة (اختياري)', send: 'أرسل الطلب', sending: 'جارٍ الإرسال…',
-      editions: ['ثلاثية اللغة (عربي، عبري، إنجليزي)', 'عربي', 'عبري', 'إنجليزي', "يوناني"],
+      editions: ['ثلاثية اللغة (إنجليزي، عبري، عربي)', 'عربي', 'عبري', 'إنجليزي', "يوناني"],
       fine: 'تُستخدم تفاصيلك فقط لإرسال الكتاب إليك.',
       missing: 'يرجى كتابة اسمك وبريد إلكتروني صحيح.', failed: 'تعذّر إرسال الطلب. يرجى المحاولة بعد قليل.',
       doneTitle: 'شكرًا لك', done: 'وصل طلبك، وسيرسل لك عزمي الكتاب بالبريد الإلكتروني.', rights: 'جميع الحقوق محفوظة.',
@@ -42,7 +42,7 @@
       title: 'רעיונות מפוזרים', author: 'עזמי ז׳ייבק', another: 'עוד אחד', request: 'לבקשת הספר',
       formTitle: 'לבקשת הספר', lead: 'השאירו פרטים ועזמי ישלח לכם את הספר במייל.',
       name: 'שם', email: 'אימייל', edition: 'מהדורה', message: 'הודעה (לא חובה)', send: 'שליחת הבקשה', sending: 'שולח…',
-      editions: ['תלת־לשונית (ערבית, עברית, אנגלית)', 'ערבית', 'עברית', 'אנגלית', "יוונית"],
+      editions: ['תלת־לשונית (אנגלית, עברית, ערבית)', 'ערבית', 'עברית', 'אנגלית', "יוונית"],
       fine: 'הפרטים משמשים רק לשליחת הספר אליכם.',
       missing: 'נא למלא שם וכתובת אימייל תקינה.', failed: 'לא ניתן היה לשלוח את הבקשה. נסו שוב בעוד רגע.',
       doneTitle: 'תודה', done: 'הבקשה נשלחה. עזמי ישלח לכם את הספר במייל.', rights: 'כל הזכויות שמורות.',
@@ -75,7 +75,7 @@
 
   // ------------------------------------------------------------------ language
   let lang = localStorage.getItem('si-lang');
-  const CODES = ['all', 'ar', 'he', 'en', ...EXTRA.map(x => x.code)];
+  const CODES = ['all', 'en', 'he', 'ar', ...EXTRA.map(x => x.code)];
   if (!CODES.includes(lang)) {
     const nav = (navigator.language || 'en').slice(0, 2);
     lang = nav === 'iw' ? 'he' : nav !== 'en' && CODES.includes(nav) ? nav : 'all';
@@ -293,7 +293,7 @@
       email,
       edition: f.edition.value,
       message: f.message.value.trim() || '-',
-      'site language': lang === 'all' ? 'Trilingual (Arabic, Hebrew, English)' : EDITION_OF[lang],
+      'site language': lang === 'all' ? 'Trilingual (English, Hebrew, Arabic)' : EDITION_OF[lang],
       botcheck: ''
     };
     try {

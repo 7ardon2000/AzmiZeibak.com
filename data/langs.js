@@ -18,7 +18,7 @@ window.EXTRA_LANGS = [
    "send": "Αποστολή αιτήματος",
    "sending": "Αποστολή…",
    "editions": [
-    "Τρίγλωσση (αραβικά, εβραϊκά, αγγλικά)",
+    "Τρίγλωσση (αγγλικά, εβραϊκά, αραβικά)",
     "Αραβικά",
     "Εβραϊκά",
     "Αγγλικά",
@@ -98,7 +98,7 @@ window.EXTRA_LANGS = [
    "send": "Anfrage senden",
    "sending": "Wird gesendet…",
    "editions": [
-    "Dreisprachig (Arabisch, Hebräisch, Englisch)",
+    "Dreisprachig (Englisch, Hebräisch, Arabisch)",
     "Arabisch",
     "Hebräisch",
     "Englisch",
@@ -178,7 +178,7 @@ window.EXTRA_LANGS = [
    "send": "Enviar solicitud",
    "sending": "Enviando…",
    "editions": [
-    "Trilingüe (árabe, hebreo, inglés)",
+    "Trilingüe (inglés, hebreo, árabe)",
     "Árabe",
     "Hebreo",
     "Inglés",
@@ -238,6 +238,86 @@ window.EXTRA_LANGS = [
     ]
    ],
    "closing": "En resumen: un libro sincero, afilado y no siempre cómodo. No ofrece respuestas; invita a pensar, a sonreír y, a veces, también a irritarse."
+  }
+ },
+ {
+  "code": "fr",
+  "edition": "French",
+  "button": "Français",
+  "ui": {
+   "title": "Idées éparpillées",
+   "author": "Azmi Zeibak",
+   "another": "Une autre",
+   "request": "Demander le livre",
+   "formTitle": "Demander le livre",
+   "lead": "Laissez vos coordonnées et Azmi vous enverra le livre par e-mail.",
+   "name": "Nom",
+   "email": "Adresse e-mail",
+   "edition": "Édition",
+   "message": "Message (facultatif)",
+   "send": "Envoyer la demande",
+   "sending": "Envoi en cours…",
+   "editions": [
+    "Trilingue (anglais, hébreu, arabe)",
+    "Arabe",
+    "Hébreu",
+    "Anglais",
+    "Français"
+   ],
+   "fine": "Vos coordonnées servent uniquement à vous envoyer le livre.",
+   "missing": "Veuillez indiquer votre nom et une adresse e-mail valide.",
+   "failed": "La demande n’a pas pu être envoyée. Veuillez réessayer dans un instant.",
+   "doneTitle": "Merci",
+   "done": "Votre demande a bien été envoyée. Azmi vous enverra le livre par e-mail.",
+   "rights": "Tous droits réservés.",
+   "turn": "Retourner le livre",
+   "turnBack": "Revenir à la couverture",
+   "about": "À propos du livre",
+   "gallery": "Extraits du livre",
+   "photo": "Photo tirée du livre",
+   "prev": "Précédente",
+   "next": "Suivante",
+   "close": "Fermer",
+   "review": "Selon ChatGPT",
+   "reviewSub": "Une lecture du livre par une intelligence artificielle",
+   "more": "Lire toute la critique",
+   "less": "Afficher moins"
+  },
+  "edition_names": {
+   "en": "French",
+   "ar": "فرنسي",
+   "he": "צרפתית"
+  },
+  "review": {
+   "intro": "Le livre est un recueil de 329 textes courts : maximes, réflexions et bénédictions, écrits en arabe puis traduits en hébreu et en anglais, ou écrits directement dans ces langues. Sa voix est celle d’un homme d’une soixantaine d’années, chauffeur de taxi à Jaffa et ancien ingénieur dont les affaires se sont effondrées. Lié à une famille de Nazareth, il est sarcastique et espiègle, et son quotidien est plein à la fois de colère et de tendresse.",
+   "themesTitle": "Les idées récurrentes",
+   "themes": [
+    [
+     "Dieu, une invention humaine.",
+     "L’homme a créé Dieu par peur, et Dieu a « fini son travail » et s’en est allé. Et pourtant, il y a des prières, des bénédictions sur le vin et des questions adressées directement à Dieu."
+    ],
+    [
+     "La vie n’a pas de sens en soi.",
+     "La vie est un « film », et à la fin tout le monde meurt. Le seul sens est personnel, alors mieux vaut rire, imaginer et ne pas s’en faire. Il s’agit d’une « vie sans signification », pas d’une « vie sans valeur »."
+    ],
+    [
+     "La mort et la vieillesse.",
+     "Plus que la mort elle-même, ce qui fait peur, c’est l’humiliation et l’usure de l’âme. Reviennent sans cesse l’idée de vivre une vie dont on voudra se souvenir et le deuil de ce qu’on n’a pas fait. Il y a aussi des consignes sur les funérailles, sur la crémation et sur ceux qui n’y sont pas invités."
+    ],
+    [
+     "Le « moi » divisé.",
+     "Il y a un « moi », un « soi » et « l’autre », qui se joint à la conversation. Les pensées viennent d’elles-mêmes, et l’être humain reste seul dans sa tête."
+    ],
+    [
+     "Les hommes, les femmes, l’amour et la famille.",
+     "Ce qu’il écrit sur les femmes et le désir est provocateur, le plus souvent sur le ton de la blague ou de la taquinerie. Parents et enfants sont à la fois une blessure et une source d’amour, et le père et la mère reçoivent à la fin une bénédiction émouvante. L’amitié se mesure à « la clé de la maison »."
+    ],
+    [
+     "Le style.",
+     "Un mélange de philosophie (Spinoza, Kant, Kafka), de sources religieuses (la Haggada de Pessah, Qohélet, le « Notre Père » et les bénédictions « Béni sois-Tu »), de guématrie [jeu sur la valeur numérique des lettres] et de jeux de mots en trois langues. Les phrases sont courtes, pleines de points de suspension, et passent de la prière à la confession et à la blague."
+    ]
+   ],
+   "closing": "En résumé : un livre sincère, acéré et pas toujours confortable. Il n’apporte pas de réponses ; il invite à réfléchir, à sourire et, parfois, à s’agacer."
   }
  }
 ];
